@@ -91,21 +91,22 @@ rgba(15,23,42,0));
     .btn {
       width: 44px; height: 44px;
       display: grid; place-items: center;
-       background: linear-gradient(120deg, rgba(15,23,42,0.85), 
+       background: linear-gradient(140deg, rgba(15,23,42,0.85), 
 rgba(15,23,42,0));
-      border: 1px solid black;
+      border: 2px outset white;
       border-radius: 12px;
       box-shadow: 0 6px 18px rgba(0,0,0,0.18);
       cursor: pointer;
       transition: transform 0.12s ease, background 0.12s ease;
-      color: #0f172a;
+      color: white;
     }
+    
     .btn:hover { transform: translateY(-1px); border: 2px inset white;}
     .btn:active { transform: translateY(0) scale(0.97); }
     .btn.primary { background: #2563eb; color: #fff; }
     .btn.primary:hover { background: #1d4ed8; }
     .btn svg { width: 22px; height: 22px; }
-
+    
     /* ---------- Bottom Action Bar (mobile-first) ---------- */
     .actionbar {
       position: absolute;
@@ -165,6 +166,40 @@ rgba(15,23,42,0));
     }
     .popup-btn.del { background: #fee2e2; color: #7f1d1d; }
     .popup-btn.del:hover { background: #fecaca; }
+    /* -------------- Personalización leafleft ------------------
+    /* ==================== PANEL DE CAPAS TRANSPARENTE ==================== */
+/* Fondo del panel principal */
+.leaflet-control-layers {
+    
+    background-color: rgba(255, 255, 255, 0.75) !important;  /* Blanco semi-transparente */
+    /* background-color: rgba(0, 0, 0, 0.75) !important; */   /* Negro semi-transparente (descomenta si prefieres) */
+    border: 1px solid black !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
+    backdrop-filter: blur(8px); /* Efecto cristal esmerilado (muy bonito) */
+    top: 212px;
+    left: -50px;
+}
+
+/* Botón para abrir el panel (el icono de capas) */
+.leaflet-control-layers-toggle {display: none !important;}
+
+/* Contenido dentro del panel (lista de capas) */
+.leaflet-control-layers-list {
+    background-color: transparent !important;
+    color: #333 !important;
+}
+
+/* Etiquetas de las capas */
+.leaflet-control-layers label {
+    color: inherit !important;
+    background: transparent !important;
+}
+
+/* Hover en las opciones */
+.leaflet-control-layers label:hover {
+    background-color: rgba(0, 0, 0, 0.08) !important;
+}
 
     /* ---------- Toast ---------- */
     .toast {
@@ -232,13 +267,6 @@ rgba(15,23,42,0));
           <line x1="5" y1="12" x2="19" y2="12"></line>
         </svg>
       </button>
-       <button class="btn" id="capasBtn" title="Capas" aria-label="Capas">
-        <svg width="28" height="28" viewBox="0 0 22 21" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path  fill-rule="evenodd" 
-        clip-rule="evenodd" d="M2.893 13.947L1.966 14.494L11 19.838L20.033 14.496L19.106 13.949L20.089 13.367L22 14.495L11 21L0 14.493L1.91 13.365L2.893 13.947ZM22 6.495L11 13L0 6.493L11 0L22 6.495ZM11.001 11.838L20.034 6.496L11.001 1.161L1.966 6.494L11.001 11.838ZM20.09 9.368L19.107 9.948L20.034 10.496L11.001 15.838L1.966 10.494L2.893 9.947L1.91 9.365L0 10.493L11 17L22 10.495L20.09 9.368Z" 
-        fill="currentColor" stroke="currentColor" stroke-width="0.8" stroke-linejoin="round"/>
-      </svg>
-      </button>
       <button class="btn" id="mapasBtn" title="Tipo Mapa" aria-label="Tipo Mapa">
       <svg width="28" height="28" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <path fill-rule="evenodd" clip-rule="evenodd" 
@@ -246,6 +274,14 @@ rgba(15,23,42,0));
       fill="currentColor" stroke="currentColor" stroke-width="0.6" stroke-linejoin="round"/>
       </svg>
       </button>
+       <button class="btn" id="capasBtn" title="Capas" aria-label="Capas">
+        <svg width="28" height="28" viewBox="0 0 22 21" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path  fill-rule="evenodd" 
+        clip-rule="evenodd" d="M2.893 13.947L1.966 14.494L11 19.838L20.033 14.496L19.106 13.949L20.089 13.367L22 14.495L11 21L0 14.493L1.91 13.365L2.893 13.947ZM22 6.495L11 13L0 6.493L11 0L22 6.495ZM11.001 11.838L20.034 6.496L11.001 1.161L1.966 6.494L11.001 11.838ZM20.09 9.368L19.107 9.948L20.034 10.496L11.001 15.838L1.966 10.494L2.893 9.947L1.91 9.365L0 10.493L11 17L22 10.495L20.09 9.368Z" 
+        fill="currentColor" stroke="currentColor" stroke-width="0.8" stroke-linejoin="round"/>
+      </svg>
+      </button>
+     
       <button class="btn" id="marcadorBtn" title="Engadir Marcador" aria-label="Engadir Marcador">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <!-- Marcador de mapa -->
@@ -300,6 +336,111 @@ stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
   ></script>
 
   <script>
+  //---------------------------------- MAPAS E CAPAS ------------------------------------------------
+  const img_irdi = L.imageOverlay(
+    imageUrl = 'https://mediorural.xunta.gal/sites/default/files/mapa-irdi/irdi_d0.jpg?ts=1751183953',
+    imageBounds=[[43.8275 , -9.5086], [41.8132 , -6.5086]],{
+    opacity: 0.4,
+    errorOverlayUrl: 'https://cdn-icons-png.flaticon.com/512/110/110686.png',
+    alt: 'Indice Risco Potencial Incendios para hoxe',
+    interactive: true
+    });
+
+const img_irdi_m = L.imageOverlay(
+    imageUrl = 'https://mediorural.xunta.gal/sites/default/files/mapa-irdi/irdi_d1.jpg?ts=1751183953',
+    imageBounds=[[43.8275 , -9.5086], [41.8132 , -6.5086]],{
+    opacity: 0.4,
+    errorOverlayUrl: 'https://cdn-icons-png.flaticon.com/512/110/110686.png',
+    alt: 'Indice Risco Potencial Incendios para maña',
+    interactive: true
+    });
+
+const img_irdi_p = L.imageOverlay(
+    imageUrl = 'https://mediorural.xunta.gal/sites/default/files/mapa-irdi/irdi_d2.jpg?ts=1751183953',
+    imageBounds=[[43.8275 , -9.5086], [41.8132 , -6.5086]],{
+    opacity: 0.4,
+    errorOverlayUrl: 'https://cdn-icons-png.flaticon.com/512/110/110686.png',
+    alt: 'Indice Risco Potencial Incendios para pasado',
+    interactive: true
+   });
+  const img_irdi_p_m = L.imageOverlay(
+    imageUrl = 'https://mediorural.xunta.gal/sites/default/files/mapa-irdi/irdi_d3.jpg?ts=1751183953',
+    imageBounds=[[43.8275 , -9.5086], [41.8132 , -6.5086]],{
+    opacity: 0.4,
+    errorOverlayUrl: 'https://cdn-icons-png.flaticon.com/512/110/110686.png',
+    alt: 'Indice Risco Potencial Incendios para pasado maña',
+    interactive: true
+   });
+
+   let basemaps = {
+
+//https://maps.effis.emergency.copernicus.eu/effis
+
+    PNOA: L.tileLayer.wms('http://www.ign.es/wms-inspire/pnoa-ma?', {
+        layers: 'OI.OrthoimageCoverage',
+        attribution: "INSTITUTO GEOGRAFICO NACIONAL"
+    }),
+
+    Catastro: L.tileLayer.wms('http://ovc.catastro.meh.es/Cartografia/WMS/ServidorWMS.aspx?', {
+        layers: 'Catastro',
+        attribution: "DIRECCION GENERAL DEL CATASTRO"
+    }),
+    'Open Topo Map' : L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+      attribution: 'Map data: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | Map style: &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'
+   }),
+    'Satélite Google':L.tileLayer('https://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}', {
+            maxZoom: 20,
+            subdomains:['mt0','mt1','mt2','mt3']
+    }),
+    'Geografico Google':L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+           maxZoom: 20,
+            subdomains:['mt0','mt1','mt2','mt3']
+    }),
+    'Open Street Maps':L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}),
+    'Open Street Maps':L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+})
+  /*'IGN': L.tileLayer.wms('http://www.ign.es/wms-inspire/ign-base?', {
+  layers: 'IGNBaseTodo',
+  format: 'image/png',
+  transparent: false,
+  continuousWorld : true,
+  attribution: 'IGN <a href="http://www.ign.es/" target="_blank">Â© Instituto Geogrfico Nacional</a>',
+  maxZoom: 20
+}),*/
+};
+
+let FIRMS_24H = L.tileLayer.wms('https://firms.modaps.eosdis.nasa.gov/mapserver/wms/fires/1899013c3a1fb0dfc80c259e943d34ab/fires_viirs_24/?REQUEST=GetMap&WIDTH=1024&HEIGHT=512&BBOX=-180,-90,180,90', {
+  layers: 'fires24',
+  format: 'image/png',
+  transparent:'false',
+  attribution: 'NASA FIRMS'
+});
+let MODIS = L.tileLayer.wms('https://firms.modaps.eosdis.nasa.gov/mapserver/wms/fires/1899013c3a1fb0dfc80c259e943d34ab/fires_viirs_24/fires_modis_24/?REQUEST=GetMap&WIDTH=1024&HEIGHT=512&BBOX=-180,-90,180,90',{
+  format: 'image/png',
+  transparent:'false',
+  attribution: 'NASA FIRMS'
+});
+
+let curvas_nivel = L.tileLayer.wms('https://servicios.idee.es/wms-inspire/mdt?', {
+  layers: 'EL.ContourLine',
+  format: 'image/png',
+  transparent: true,
+  attribution: '© Instituto Geográfico Nacional de España'
+});
+
+let overlayMaps = {
+    "FIRMS 24H " :FIRMS_24H,
+    "MODIS"      :MODIS,
+    "IRDI ACTUAL": img_irdi,
+    "IRDI MAÑA": img_irdi_m,
+    "IRDI PASADO": img_irdi_p,
+    "IRDI PASADO MAÑA": img_irdi_p_m,
+    "Curvas de Nivel":curvas_nivel
+};
+
   var current = '';
     //-----------------Datos metereolóxicos  -------------
 async function getCurrentWeather(lat, lon){
@@ -350,10 +491,12 @@ async function getCurrentWeather(lat, lon){
 
     // ---------- Map Setup ----------
     const map = L.map('map', {
-      zoomControl: false,           // we use custom buttons
+      zoomControl: false, 
+      collapsed: true,      // Importante: que esté colapsado
+      position: 'topright',          // we use custom buttons
       attributionControl: true,
     }).setView([42.908, -7.702],8);
-
+    L.control.layers(basemaps,overlayMaps).addTo(map);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -362,7 +505,14 @@ async function getCurrentWeather(lat, lon){
     // Ensure the map recalculates its size when the layout changes (mobile rotation, etc.)
     setTimeout(() => map.invalidateSize(), 200);
     window.addEventListener('resize', () => map.invalidateSize());
-
+    const layerBase = L.control.layers(basemaps, null, {
+    collapsed: true,      // Importante: que esté colapsado
+    position: 'topright'  // posición del control original (puedes ocultarlo después)
+    }).addTo(map);
+    const layerCapas = L.control.layers(null, overlayMaps, {
+    collapsed: true,      // Importante: que esté colapsado
+    position: 'topright'  // posición del control original (puedes ocultarlo después)
+    }).addTo(map);
     // ---------- Custom marker icon ----------
     const customIcon = L.icon({
       iconUrl:
@@ -400,6 +550,8 @@ async function getCurrentWeather(lat, lon){
     const $ = (id) => document.getElementById(id);
     const addModeBtn = $('addModeBtn');
     const marcadorBtn = $('marcadorBtn');
+    const capasBtn = $('capasBtn');
+    const mapasBtn = $('mapasBtn');
     const elimiBtn = $('elimiBtn');
     const addModeLabel = $('addModeLabel');
     const clearBtn = $('clearBtn');
@@ -496,8 +648,11 @@ async function getCurrentWeather(lat, lon){
 
     addModeBtn.addEventListener('click', () => setAddMode(!state.addMode));
     marcadorBtn.addEventListener('click', () => setAddMode(!state.addMode));
+    capasBtn.addEventListener('click', function() { layerCapas.expand();   })// ← Abre el panel de capas;
+    mapasBtn.addEventListener('click', function() { layerBase.expand();   })// ← Abre el panel de capas;
     clearBtn.addEventListener('click', clearAllMarkers);
     elimiBtn.addEventListener('click', clearAllMarkers);
+
     // Click to add marker (only when add mode is on)
     map.on('click', (e) => {
       if (!state.addMode) return;
