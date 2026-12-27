@@ -62,4 +62,4 @@ Aplicación web interactiva baseada en **Leaflet** que amosa información sobre 
 
 ---
 
-## 📁 Estrutura do proxecto
+## 📁 Feito con varias IA especialmente Deepseek :)
