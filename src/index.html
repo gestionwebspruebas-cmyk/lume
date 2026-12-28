@@ -2,25 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, 
-maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
   <title>LUMES</title>
   <link rel="icon" type="image/x-icon" href="chama1.png">
 
   <!-- Leaflet CSS -->
-  <link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-    crossorigin=""
-  />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
   <style>
-    /* ---------- CSS Reset & Base ---------- */
-    *,
-    *::before,
-    *::after { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; height: 100%; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
@@ -30,22 +22,9 @@ maximum-scale=1.0, user-scalable=no" />
       -webkit-font-smoothing: antialiased;
       overflow: hidden;
     }
+    .app { position: relative; width: 100%; height: 100dvh; height: 100vh; }
+    #map { position: absolute; inset: 0; z-index: 1; }
 
-    /* ---------- Layout ---------- */
-    .app {
-      position: relative;
-      width: 100%;
-      height: 100dvh;
-      height: 100vh; /* fallback */
-    }
-
-    #map {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-    }
-
-    /* ---------- Top Header ---------- */
     .topbar {
       position: absolute;
       top: 0; left: 0; right: 0;
@@ -54,8 +33,7 @@ maximum-scale=1.0, user-scalable=no" />
       align-items: center;
       justify-content: space-between;
       padding: 12px 14px;
-      background: linear-gradient(180deg, rgba(15,23,42,0.85), 
-rgba(15,23,42,0));
+      background: linear-gradient(180deg, rgba(15,23,42,0.85), rgba(15,23,42,0));
       pointer-events: none;
     }
     .topbar > * { pointer-events: auto; }
@@ -69,19 +47,7 @@ rgba(15,23,42,0));
       width: 10px; height: 10px; border-radius: 50%;
       background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,0.25);
     }
-    .count-badge {
-      background: rgba(255,255,255,0.12);
-      color: #f8fafc;
-      border: 1px solid rgba(255,255,255,0.15);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      font-size: 13px;
-      padding: 6px 10px;
-      border-radius: 999px;
-    }
-    .count-badge b { color: #22c55e; }
 
-    /* ---------- Floating Control Buttons (top-right) ---------- */
     .controls {
       position: absolute;
       top: 70px; right: 14px;
@@ -91,8 +57,7 @@ rgba(15,23,42,0));
     .btn {
       width: 44px; height: 44px;
       display: grid; place-items: center;
-       background: linear-gradient(140deg, rgba(15,23,42,0.85), 
-rgba(15,23,42,0));
+      background: linear-gradient(140deg, rgba(15,23,42,0.85), rgba(15,23,42,0));
       border: 2px outset white;
       border-radius: 12px;
       box-shadow: 0 6px 18px rgba(0,0,0,0.18);
@@ -100,108 +65,37 @@ rgba(15,23,42,0));
       transition: transform 0.12s ease, background 0.12s ease;
       color: white;
     }
-    
-    .btn:hover { transform: translateY(-1px); border: 2px inset white;}
+    .btn:hover { transform: translateY(-1px); border: 2px inset white; }
     .btn:active { transform: translateY(0) scale(0.97); }
     .btn.primary { background: #2563eb; color: #fff; }
     .btn.primary:hover { background: #1d4ed8; }
     .btn svg { width: 22px; height: 22px; }
-    
-    /* ---------- Bottom Action Bar (mobile-first) ---------- */
-    .actionbar {
-      position: absolute;
-      
-      left: 14px; right: 14px; bottom: 18px;
-      z-index: 1000;
-      display: flex; 
-      
-      left: 50%;
-      transform: translate(-50%,0);
-      gap: 10px;
-      
-    }
-    .action {
-      flex: 1;
-      display: flex;  
-      justify-content: center; 
-      text-align: center;
-      gap: 8px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 1px solid black;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.25);
-      transition: transform 0.12s ease, filter 0.12s ease;
-    }
-    .action:active { transform: scale(0.98); }
-    .action.add { background: #22c55e; color: #052e16; }
-    .action.add:hover { filter: brightness(1.05); }
-    .action.clear { background: #fee2e2; color: #7f1d1d; flex: 0 0 auto; padding: 14px 18px; }
-    .action.clear:hover { background: #fecaca; }
-    .action svg { width: 20px; height: 20px; }
-    .action.add.active { background: #f59e0b; color: #1f2937; }
 
-    /* ---------- Popup Styling ---------- */
     .leaflet-popup-content-wrapper {
       border-radius: 12px;
       box-shadow: 0 10px 24px rgba(0,0,0,0.18);
       background: linear-gradient(120deg, rgba(247, 247, 248, 0.85), rgba(15,23,42,0));
       border: 1px solid black;
-      border-radius: 12px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
-      cursor: pointer;
-      transition: transform 0.12s ease, background 0.12s ease;
       color: #d4d5daee;
     }
-
-    .leaflet-popup-content { margin: 12px 14px;  }
+    .leaflet-popup-content { margin: 12px 14px; }
     .popup-title { font-weight: 700; margin: 0 0 4px; font-size: 14px; color: #0f172a; }
     .popup-coords { font-size: 12px; color: #475569; margin: 0 0 8px; font-family: ui-monospace, monospace; }
-    .popup-actions { display: flex; gap: 6px; margin-top: 8px; }
-    .popup-btn {
-      flex: 1; padding: 6px 8px; font-size: 12px; font-weight: 600;
-      border: none; border-radius: 8px; cursor: pointer;
+
+    .leaflet-control-layers {
+      background-color: rgba(255, 255, 255, 0.75) !important;
+      border: 1px solid black !important;
+      border-radius: 10px !important;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
+      backdrop-filter: blur(8px);
+      top: 212px;
+      left: -50px;
     }
-    .popup-btn.del { background: #fee2e2; color: #7f1d1d; }
-    .popup-btn.del:hover { background: #fecaca; }
-    /* -------------- Personalización leafleft ------------------
-    /* ==================== PANEL DE CAPAS TRANSPARENTE ==================== */
-/* Fondo del panel principal */
-.leaflet-control-layers {
-    
-    background-color: rgba(255, 255, 255, 0.75) !important;  /* Blanco semi-transparente */
-    /* background-color: rgba(0, 0, 0, 0.75) !important; */   /* Negro semi-transparente (descomenta si prefieres) */
-    border: 1px solid black !important;
-    border-radius: 10px !important;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
-    backdrop-filter: blur(8px); /* Efecto cristal esmerilado (muy bonito) */
-    top: 212px;
-    left: -50px;
-}
+    .leaflet-control-layers-toggle { display: none !important; }
+    .leaflet-control-layers-list { background-color: transparent !important; color: #333 !important; }
+    .leaflet-control-layers label { color: inherit !important; background: transparent !important; }
+    .leaflet-control-layers label:hover { background-color: rgba(0, 0, 0, 0.08) !important; }
 
-/* Botón para abrir el panel (el icono de capas) */
-.leaflet-control-layers-toggle {display: none !important;}
-
-/* Contenido dentro del panel (lista de capas) */
-.leaflet-control-layers-list {
-    background-color: transparent !important;
-    color: #333 !important;
-}
-
-/* Etiquetas de las capas */
-.leaflet-control-layers label {
-    color: inherit !important;
-    background: transparent !important;
-}
-
-/* Hover en las opciones */
-.leaflet-control-layers label:hover {
-    background-color: rgba(0, 0, 0, 0.08) !important;
-}
-
-    /* ---------- Toast ---------- */
     .toast {
       position: fixed;
       top: 70px; left: 50%;
@@ -221,34 +115,217 @@ rgba(15,23,42,0));
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* ---------- Desktop tweaks ---------- */
-    @media (min-width: 768px) {
-      .topbar { padding: 16px 22px; }
-      /*.controls { top: 80px; right: 22px; }*/
-      .actionbar { left: auto; right: 22px; bottom: 22px; width: 420px; }
-      .brand { font-size: 16px; }
+    .cc-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      text-decoration: none;
+      opacity: 0.85;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .cc-badge:hover { opacity: 1; transform: translateX(-50%) translateY(-1px); }
+    .cc-badge svg { width: 44px; height: 16px; display: block; }
+    .cc-badge span { white-space: nowrap; }
+
+    .stats-panel {
+      position: absolute;
+      top: 70px;
+      right: 70px;
+      z-index: 1200;
+      width: 200px;
+      max-height: 70vh;
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid black;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 6px;
+      display: none;
+    }
+    .stats-panel.open { display: block; }
+    .stats-panel label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #333;
+      cursor: pointer;
+      user-select: none;
+    }
+    .stats-panel label:hover { background: rgba(0,0,0,0.08); }
+    .stats-panel input[type="checkbox"] { accent-color: #2563eb; }
+    .stats-panel .stats-panel-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+      padding: 6px 8px 4px;
+      border-bottom: 1px solid rgba(0,0,0,0.15);
+      margin-bottom: 4px;
     }
 
-    /* Hide Leaflet attribution flag clutter on small screens */
+    .summary-panel {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      z-index: 1100;
+      max-width: 340px;
+      max-height: 45vh;
+      overflow-y: auto;
+      background: rgba(255,255,255,0.75);
+      border: 1px solid black;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #0f172a;
+      display: none;
+    }
+    .summary-panel.open { display: block; }
+    .summary-panel h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .summary-panel table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .summary-panel th, .summary-panel td {
+      padding: 3px 4px; text-align: right;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    .summary-panel th:first-child, .summary-panel td:first-child { text-align: left; }
+    .summary-panel thead th {
+      font-weight: 700; color: #334155;
+      border-bottom: 1px solid rgba(0,0,0,0.25);
+    }
+    .summary-panel tfoot td {
+      font-weight: 700; color: #0f172a;
+      border-top: 2px solid rgba(0,0,0,0.25);
+    }
+    .summary-panel .no-data { font-size: 11px; color: #64748b; font-style: italic; }
+
+    /* ---------- Modal de información ---------- */
+    .info-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .info-modal-overlay.open { display: flex; }
+
+    .info-modal {
+      background: #f8fafc;
+      color: #0f172a;
+      border: 1px solid #0f172a;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      max-width: 560px;
+      width: 100%;
+      padding: 28px 30px 24px;
+      position: relative;
+      text-align: center;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .info-modal h3 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: 0.3px;
+      text-align: center;
+    }
+
+    .info-modal-text {
+      white-space: pre-line;   /* respeta los saltos de línea del HTML */
+      text-align: center;      /* centra cada línea; cambia a left si lo prefieres */
+      color: #1e293b;
+      font-size: 14.5px;
+      line-height: 1.75;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .info-modal-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #0f172a;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .info-modal-close:hover { background: #e2e8f0; transform: scale(1.05); }
+    .info-modal-close:active { transform: scale(0.97); }
+
+    @media (min-width: 768px) {
+      .topbar { padding: 16px 22px; }
+      .brand { font-size: 16px; }
+    }
     .leaflet-control-attribution { font-size: 10px; }
+    .wind-arrow-icon { background: transparent !important; border: none !important; }
+    .wind-arrow-container {
+      display: inline; position: relative;
+      width: 50px; height: 50px;
+      top: -39px; left: 110px;
+    }
+    .wind-arrow {
+      font-size: 40px; line-height: 1; text-align: right;
+      color: #e74c3c; text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-origin: right;
+    }
   </style>
 </head>
 <body>
   <div class="app">
     <div id="map" role="application" aria-label="Interactive map"></div>
 
-    <!-- Top Bar -->
-    <header class="topbar">
-      <div class="brand">
-        <span class="dot"></span>
-        <span>Datos Lumes</span>
-      </div>
-      <div class="count-badge" id="countBadge">
-        <b id="markerCount">0</b> Marcadores
-      </div>
-    </header>
 
-    <!-- Floating Controls -->
+    <div class="summary-panel" id="summaryPanel">
+      <h4>Resumen por ano</h4>
+      <div id="summaryContent"><span class="no-data">Sen datos cargados</span></div>
+    </div>
+
+    <div class="stats-panel" id="statsPanel">
+      <div class="stats-panel-title">Lumes por ano</div>
+    </div>
+
     <div class="controls">
       <button class="btn" id="locateBtn" title="A miña posición" aria-label="A miña posición.">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -262,304 +339,557 @@ rgba(15,23,42,0));
           <line x1="5" y1="12" x2="19" y2="12"></line>
         </svg>
       </button>
-      <button class="btn" id="zoomOutBtn" title="+ Zoom" aria-label="- Zoom">
+      <button class="btn" id="zoomOutBtn" title="- Zoom" aria-label="- Zoom">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="5" y1="12" x2="19" y2="12"></line>
         </svg>
       </button>
       <button class="btn" id="mapasBtn" title="Tipo Mapa" aria-label="Tipo Mapa">
-      <svg width="28" height="28" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path fill-rule="evenodd" clip-rule="evenodd" 
-      d="M22 12H12V22H22V12ZM13 21V16H18V18H16V19H18V21H13ZM21 21H19V16H21V21ZM21 15H13V13H21V15ZM10 0H0V10H10V0ZM9.481 7.085L9.381 7.077C9.248 7.067 9.129 7.038 9 7.021V9H4.956C4.975 9.067 4.999 9.13 5.014 9.2H3.981C3.958 9.129 3.919 9.069 3.892 9H1V6.266C0.964245 6.2501 0.928241 6.23476 0.892 6.22L0.799 6.185L0.633 5.056L1 5.194V1H3.053C3.01752 0.86029 2.98617 0.719562 2.959 0.578L2.943 0.478L3.932 0.323L3.947 0.423C3.954 0.463 3.989 0.677 4.073 1H9V6.014C9.152 6.038 9.299 6.068 9.46 6.081L9.56 6.089L9.481 7.085ZM9.46 6.081L9.56 6.089L9.481 7.085L9.381 7.077C9.248 7.067 9.129 7.038 9 7.021C4.759 6.455 3.385 2.332 3.053 1C3.01752 0.86029 2.98617 0.719562 2.959 0.578L2.943 0.478L3.932 0.323L3.947 0.423C3.954 0.463 3.989 0.677 4.073 1C4.42 2.328 5.603 5.488 9 6.014C9.152 6.038 9.299 6.068 9.46 6.081ZM4.956 9C4.975 9.067 4.999 9.13 5.014 9.2H3.981C3.958 9.129 3.919 9.069 3.892 9C3.29119 7.7683 2.26348 6.79673 1 6.266C0.964245 6.2501 0.928241 6.23476 0.892 6.22L0.799 6.185L0.633 5.056L1.244 5.285C1.384 5.337 4.239 6.453 4.956 9ZM22 8V0H12V10H22V8ZM21 1V7H17V6H19V4H20V1H21ZM18 4V5H13V3H16V4H18ZM19 1V3H17V1H19ZM13 1H16V2H13V1ZM13 9V6H16V8H21V9H13ZM0 22H10V12H0V22ZM1 21V19.386C1.45629 19.3323 1.90022 19.2017 2.313 19C2.65981 18.6058 2.87023 18.1103 2.913 17.587C3.038 16.367 3.273 15.992 4.563 16.001C5.30363 15.9713 5.99861 16.3585 6.363 17.004C7.373 17.883 7.915 18.286 8.655 18.052C8.76839 18.0188 8.88358 17.9921 9 17.972V21H1ZM9 13V16.937C8.78278 16.9828 8.5673 17.0365 8.354 17.098C7.853 17.257 7.589 16.851 6.826 16.108C6.29573 15.42 5.47046 15.0244 4.602 15.042C3.67359 14.923 2.75502 15.3246 2.212 16.087C1.906 16.54 2.222 17.335 1.712 18.125C1.50073 18.2622 1.25161 18.3294 1 18.317V13H9Z" 
-      fill="currentColor" stroke="currentColor" stroke-width="0.6" stroke-linejoin="round"/>
-      </svg>
-      </button>
-       <button class="btn" id="capasBtn" title="Capas" aria-label="Capas">
-        <svg width="28" height="28" viewBox="0 0 22 21" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path  fill-rule="evenodd" 
-        clip-rule="evenodd" d="M2.893 13.947L1.966 14.494L11 19.838L20.033 14.496L19.106 13.949L20.089 13.367L22 14.495L11 21L0 14.493L1.91 13.365L2.893 13.947ZM22 6.495L11 13L0 6.493L11 0L22 6.495ZM11.001 11.838L20.034 6.496L11.001 1.161L1.966 6.494L11.001 11.838ZM20.09 9.368L19.107 9.948L20.034 10.496L11.001 15.838L1.966 10.494L2.893 9.947L1.91 9.365L0 10.493L11 17L22 10.495L20.09 9.368Z" 
-        fill="currentColor" stroke="currentColor" stroke-width="0.8" stroke-linejoin="round"/>
-      </svg>
-      </button>
-     
-      <button class="btn" id="marcadorBtn" title="Engadir Marcador" aria-label="Engadir Marcador">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <!-- Marcador de mapa -->
-     <path  d="M12 2C8.13 2 5 5.13 5 9C5 13.5 12 22 12 22C12 22 19 13.5 19 9C19 5.13 15.87 2 12 2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-     <!-- Centro del marcador -->
-     <circle cx="12" cy="9" r="3" fill="currentColor"/>
-     <!-- Signo + -->
-     <path d="M12 6V12M9 9H15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-     </svg>
-    </button>
-    <button class="btn" id="elimiBtn" title="Eliminar Marcador" aria-label="Eliminar Marcador">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <!-- Papelera -->
-    <path 
-    d="M3 6H21M19 6V18C19 19.1 18.1 20 17 20H7C5.9 20 5 19.1 5 18V6M8 6V4C8 3.44772 8.44772 3 9 3H15C15.5523 3 16 3.44772 16 4V6" 
-    stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Líneas interiores -->
-    <path d="M10 11V16M14 11V16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-    </svg>
-    </button>
-  </div>
-
-    <!-- Bottom Action Bar -->
-    <div class="actionbar">
-      <button class="action add" id="addModeBtn" title="Pulsar para engadir un marcador">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
-           stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"></path>
-          <line x1="12" y1="8" x2="12" y2="14"></line>
-          <line x1="9" y1="11" x2="15" y2="11"></line>
+        <svg width="28" height="28" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M22 12H12V22H22V12ZM13 21V16H18V18H16V19H18V21H13ZM21 21H19V16H21V21ZM21 15H13V13H21V15ZM10 0H0V10H10V0ZM9.481 7.085L9.381 7.077C9.248 7.067 9.129 7.038 9 7.021V9H4.956C4.975 9.067 4.999 9.13 5.014 9.2H3.981C3.958 9.129 3.919 9.069 3.892 9H1V6.266C0.964245 6.2501 0.928241 6.23476 0.892 6.22L0.799 6.185L0.633 5.056L1 5.194V1H3.053C3.01752 0.86029 2.98617 0.719562 2.959 0.578L2.943 0.478L3.932 0.323L3.947 0.423C3.954 0.463 3.989 0.677 4.073 1H9V6.014C9.152 6.038 9.299 6.068 9.46 6.081L9.56 6.089L9.481 7.085ZM9.46 6.081L9.56 6.089L9.481 7.085L9.381 7.077C9.248 7.067 9.129 7.038 9 7.021C4.759 6.455 3.385 2.332 3.053 1C3.01752 0.86029 2.98617 0.719562 2.959 0.578L2.943 0.478L3.932 0.323L3.947 0.423C3.954 0.463 3.989 0.677 4.073 1C4.42 2.328 5.603 5.488 9 6.014C9.152 6.038 9.299 6.068 9.46 6.081ZM4.956 9C4.975 9.067 4.999 9.13 5.014 9.2H3.981C3.958 9.129 3.919 9.069 3.892 9C3.29119 7.7683 2.26348 6.79673 1 6.266C0.964245 6.2501 0.928241 6.23476 0.892 6.22L0.799 6.185L0.633 5.056L1.244 5.285C1.384 5.337 4.239 6.453 4.956 9ZM22 8V0H12V10H22V8ZM21 1V7H17V6H19V4H20V1H21ZM18 4V5H13V3H16V4H18ZM19 1V3H17V1H19ZM13 1H16V2H13V1ZM13 9V6H16V8H21V9H13ZM0 22H10V12H0V22ZM1 21V19.386C1.45629 19.3323 1.90022 19.2017 2.313 19C2.65981 18.6058 2.87023 18.1103 2.913 17.587C3.038 16.367 3.273 15.992 4.563 16.001C5.30363 15.9713 5.99861 16.3585 6.363 17.004C7.373 17.883 7.915 18.286 8.655 18.052C8.76839 18.0188 8.88358 17.9921 9 17.972V21H1ZM9 13V16.937C8.78278 16.9828 8.5673 17.0365 8.354 17.098C7.853 17.257 7.589 16.851 6.826 16.108C6.29573 15.42 5.47046 15.0244 4.602 15.042C3.67359 14.923 2.75502 15.3246 2.212 16.087C1.906 16.54 2.222 17.335 1.712 18.125C1.50073 18.2622 1.25161 18.3294 1 18.317V13H9Z" fill="currentColor" stroke="currentColor" stroke-width="0.6" stroke-linejoin="round"/>
         </svg>
-        <span id="addModeLabel">Marcardor</span>
       </button>
-      <button class="action clear" id="clearBtn" title="Remove all 
-markers">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
-stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="3 6 5 6 21 6"></polyline>
-          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+      <button class="btn" id="capasBtn" title="Capas" aria-label="Capas">
+        <svg width="28" height="28" viewBox="0 0 22 21" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M2.893 13.947L1.966 14.494L11 19.838L20.033 14.496L19.106 13.949L20.089 13.367L22 14.495L11 21L0 14.493L1.91 13.365L2.893 13.947ZM22 6.495L11 13L0 6.493L11 0L22 6.495ZM11.001 11.838L20.034 6.496L11.001 1.161L1.966 6.494L11.001 11.838ZM20.09 9.368L19.107 9.948L20.034 10.496L11.001 15.838L1.966 10.494L2.893 9.947L1.91 9.365L0 10.493L11 17L22 10.495L20.09 9.368Z" fill="currentColor" stroke="currentColor" stroke-width="0.8" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button class="btn" id="userBtn" title="Acceder como usuario" aria-label="Acceder como usuario">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </button>
+      <button class="btn" id="statsBtn" title="Estadísticas" aria-label="Estadísticas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"></line>
+          <line x1="12" y1="20" x2="12" y2="4"></line>
+          <line x1="6" y1="20" x2="6" y2="14"></line>
+          <line x1="3" y1="20" x2="21" y2="20"></line>
+        </svg>
+      </button>
+      <!-- Botón de información (debajo de los demás) -->
+      <button class="btn" id="infoBtn" title="Información" aria-label="Información">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
         </svg>
       </button>
     </div>
 
+    <a class="cc-badge" href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer" title="Creative Commons BY-NC 4.0" aria-label="Licencia Creative Commons BY-NC 4.0">
+      <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="20" cy="20" r="14" fill="none" stroke="#fff" stroke-width="3"/>
+        <text x="20" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#fff">cc</text>
+        <circle cx="52" cy="20" r="14" fill="none" stroke="#fff" stroke-width="3"/>
+        <text x="52" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">BY</text>
+        <circle cx="84" cy="20" r="14" fill="none" stroke="#fff" stroke-width="3"/>
+        <text x="84" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">NC</text>
+      </svg>
+      <span>CC BY-NC 4.0</span>
+    </a>
+
     <div class="toast" id="toast"></div>
+
+    <!-- Modal de información -->
+    <div class="info-modal-overlay" id="infoModalOverlay" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+      <div class="info-modal">
+        <button class="info-modal-close" id="infoModalClose" aria-label="Cerrar">×</button>
+        <h3 id="infoModalTitle">Información</h3>
+        <div class="info-modal-text">
+Esta páxina baixo licencia Creative Commons BY-NC mostra información sobre os incendios en Galicia dende os anos 2010 ata o 2025.
+Os datos que se mostran son propiedade da Xunta de Galiza e outros organismos oficiais:
+Códigos Postais: copyright , Sociedad Estatal Correos y Telégrafos,S.A.
+Comarcas: copyright Xunta de Galicia.
+Comunidade Autónoma: copyright , Instituto Geográfico Nacional de España.
+Concellos: copyright , Instituto Geográfico Nacional de España.
+Parroquias: Instituto de Estudos do Territorio da Consellería de Medio Ambiente, Territorio e Infraestruturas.
+Parques Naturais: copyright Xunta de Galicia.
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Leaflet JS -->
-  <script
-    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-    crossorigin=""
-  ></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- Turf.js -->
+  <script src="https://unpkg.com/@turf/turf@7/dist/turf.min.js"></script>
 
   <script>
-  //---------------------------------- MAPAS E CAPAS ------------------------------------------------
-  const img_irdi = L.imageOverlay(
-    imageUrl = 'https://mediorural.xunta.gal/sites/default/files/mapa-irdi/irdi_d0.jpg?ts=1751183953',
-    imageBounds=[[43.8275 , -9.5086], [41.8132 , -6.5086]],{
-    opacity: 0.4,
-    errorOverlayUrl: 'https://cdn-icons-png.flaticon.com/512/110/110686.png',
-    alt: 'Indice Risco Potencial Incendios para hoxe',
-    interactive: true
+    //---------------------------------- MAPAS E CAPAS ------------------------------------------------
+    const img_irdi = L.imageOverlay(
+      'https://mediorural.xunta.gal/sites/default/files/mapa-irdi/irdi_d0.jpg?ts=1751183953',
+      [[43.8275, -9.5086], [41.8132, -6.5086]], {
+      opacity: 0.4,
+      errorOverlayUrl: 'https://cdn-icons-png.flaticon.com/512/110/110686.png',
+      alt: 'Indice Risco Potencial Incendios para hoxe',
+      interactive: true
     });
 
-const img_irdi_m = L.imageOverlay(
-    imageUrl = 'https://mediorural.xunta.gal/sites/default/files/mapa-irdi/irdi_d1.jpg?ts=1751183953',
-    imageBounds=[[43.8275 , -9.5086], [41.8132 , -6.5086]],{
-    opacity: 0.4,
-    errorOverlayUrl: 'https://cdn-icons-png.flaticon.com/512/110/110686.png',
-    alt: 'Indice Risco Potencial Incendios para maña',
-    interactive: true
+    const img_irdi_m = L.imageOverlay(
+      'https://mediorural.xunta.gal/sites/default/files/mapa-irdi/irdi_d1.jpg?ts=1751183953',
+      [[43.8275, -9.5086], [41.8132, -6.5086]], {
+      opacity: 0.4,
+      errorOverlayUrl: 'https://cdn-icons-png.flaticon.com/512/110/110686.png',
+      alt: 'Indice Risco Potencial Incendios para maña',
+      interactive: true
     });
 
-const img_irdi_p = L.imageOverlay(
-    imageUrl = 'https://mediorural.xunta.gal/sites/default/files/mapa-irdi/irdi_d2.jpg?ts=1751183953',
-    imageBounds=[[43.8275 , -9.5086], [41.8132 , -6.5086]],{
-    opacity: 0.4,
-    errorOverlayUrl: 'https://cdn-icons-png.flaticon.com/512/110/110686.png',
-    alt: 'Indice Risco Potencial Incendios para pasado',
-    interactive: true
-   });
-  const img_irdi_p_m = L.imageOverlay(
-    imageUrl = 'https://mediorural.xunta.gal/sites/default/files/mapa-irdi/irdi_d3.jpg?ts=1751183953',
-    imageBounds=[[43.8275 , -9.5086], [41.8132 , -6.5086]],{
-    opacity: 0.4,
-    errorOverlayUrl: 'https://cdn-icons-png.flaticon.com/512/110/110686.png',
-    alt: 'Indice Risco Potencial Incendios para pasado maña',
-    interactive: true
-   });
+    const img_irdi_p = L.imageOverlay(
+      'https://mediorural.xunta.gal/sites/default/files/mapa-irdi/irdi_d2.jpg?ts=1751183953',
+      [[43.8275, -9.5086], [41.8132, -6.5086]], {
+      opacity: 0.4,
+      errorOverlayUrl: 'https://cdn-icons-png.flaticon.com/512/110/110686.png',
+      alt: 'Indice Risco Potencial Incendios para pasado',
+      interactive: true
+    });
 
-   let basemaps = {
+    const img_irdi_p_m = L.imageOverlay(
+      'https://mediorural.xunta.gal/sites/default/files/mapa-irdi/irdi_d3.jpg?ts=1751183953',
+      [[43.8275, -9.5086], [41.8132, -6.5086]], {
+      opacity: 0.4,
+      errorOverlayUrl: 'https://cdn-icons-png.flaticon.com/512/110/110686.png',
+      alt: 'Indice Risco Potencial Incendios para pasado maña',
+      interactive: true
+    });
 
-//https://maps.effis.emergency.copernicus.eu/effis
-
-    PNOA: L.tileLayer.wms('http://www.ign.es/wms-inspire/pnoa-ma?', {
+    let basemaps = {
+      PNOA: L.tileLayer.wms('http://www.ign.es/wms-inspire/pnoa-ma?', {
         layers: 'OI.OrthoimageCoverage',
         attribution: "INSTITUTO GEOGRAFICO NACIONAL"
-    }),
-
-    Catastro: L.tileLayer.wms('http://ovc.catastro.meh.es/Cartografia/WMS/ServidorWMS.aspx?', {
+      }),
+      Catastro: L.tileLayer.wms('http://ovc.catastro.meh.es/Cartografia/WMS/ServidorWMS.aspx?', {
         layers: 'Catastro',
         attribution: "DIRECCION GENERAL DEL CATASTRO"
-    }),
-    'Open Topo Map' : L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-      attribution: 'Map data: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | Map style: &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'
-   }),
-    'Satélite Google':L.tileLayer('https://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}', {
-            maxZoom: 20,
-            subdomains:['mt0','mt1','mt2','mt3']
-    }),
-    'Geografico Google':L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
-           maxZoom: 20,
-            subdomains:['mt0','mt1','mt2','mt3']
-    }),
-    'Open Street Maps':L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-}),
-    'Open Street Maps':L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-})
-  /*'IGN': L.tileLayer.wms('http://www.ign.es/wms-inspire/ign-base?', {
-  layers: 'IGNBaseTodo',
-  format: 'image/png',
-  transparent: false,
-  continuousWorld : true,
-  attribution: 'IGN <a href="http://www.ign.es/" target="_blank">Â© Instituto Geogrfico Nacional</a>',
-  maxZoom: 20
-}),*/
-};
-
-let FIRMS_24H = L.tileLayer.wms('https://firms.modaps.eosdis.nasa.gov/mapserver/wms/fires/1899013c3a1fb0dfc80c259e943d34ab/fires_viirs_24/?REQUEST=GetMap&WIDTH=1024&HEIGHT=512&BBOX=-180,-90,180,90', {
-  layers: 'fires24',
-  format: 'image/png',
-  transparent:'false',
-  attribution: 'NASA FIRMS'
-});
-let MODIS = L.tileLayer.wms('https://firms.modaps.eosdis.nasa.gov/mapserver/wms/fires/1899013c3a1fb0dfc80c259e943d34ab/fires_viirs_24/fires_modis_24/?REQUEST=GetMap&WIDTH=1024&HEIGHT=512&BBOX=-180,-90,180,90',{
-  format: 'image/png',
-  transparent:'false',
-  attribution: 'NASA FIRMS'
-});
-
-let curvas_nivel = L.tileLayer.wms('https://servicios.idee.es/wms-inspire/mdt?', {
-  layers: 'EL.ContourLine',
-  format: 'image/png',
-  transparent: true,
-  attribution: '© Instituto Geográfico Nacional de España'
-});
-
-let overlayMaps = {
-    "FIRMS 24H " :FIRMS_24H,
-    "MODIS"      :MODIS,
-    "IRDI ACTUAL": img_irdi,
-    "IRDI MAÑA": img_irdi_m,
-    "IRDI PASADO": img_irdi_p,
-    "IRDI PASADO MAÑA": img_irdi_p_m,
-    "Curvas de Nivel":curvas_nivel
-};
-
-  var current = '';
-    //-----------------Datos metereolóxicos  -------------
-async function getCurrentWeather(lat, lon){
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m&timezone=auto`;
-  console.log(url);
-  try {
-    const response = await fetch(url);
-    
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-
-    const data = await response.json();
-
-    if (!data?.current) {
-      console.error("Respuesta inválida:", data);
-      return null;
-    }
-
-    current = {
-      temperature: data.current.temperature_2m,
-      humidity: data.current.relative_humidity_2m,
-      feelsLike: data.current.apparent_temperature,
-      precipitation: data.current.precipitation ?? 0,
-      windSpeed: data.current.wind_speed_10m ?? 0,
-      windDirection: data.current.wind_direction_10m ?? 0,
-      windGusts: data.current.wind_gusts_10m ?? 0,
-      elevation: data.elevation ?? null,
-      time: data.current.time
+      }),
+      'Open Topo Map': L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+        attribution: 'Map data: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, SRTM | Map style: &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'
+      }),
+      'Satélite Google': L.tileLayer('https://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+      }),
+      'Geografico Google': L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
+      }),
+      'Open Street Maps': L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      })
     };
 
-    console.log("✅ Clima actual:", current);
-    return current;
+    let FIRMS_24H = L.tileLayer.wms('https://firms.modaps.eosdis.nasa.gov/mapserver/wms/fires/1899013c3a1fb0dfc80c259e943d34ab/fires_viirs_24/?REQUEST=GetMap&WIDTH=1024&HEIGHT=512&BBOX=-180,-90,180,90', {
+      layers: 'fires24',
+      format: 'image/png',
+      transparent: 'false',
+      attribution: 'NASA FIRMS'
+    });
+    let MODIS = L.tileLayer.wms('https://firms.modaps.eosdis.nasa.gov/mapserver/wms/fires/1899013c3a1fb0dfc80c259e943d34ab/fires_viirs_24/fires_modis_24/?REQUEST=GetMap&WIDTH=1024&HEIGHT=512&BBOX=-180,-90,180,90', {
+      format: 'image/png',
+      transparent: 'false',
+      attribution: 'NASA FIRMS'
+    });
+    let curvas_nivel = L.tileLayer.wms('https://servicios.idee.es/wms-inspire/mdt?', {
+      layers: 'EL.ContourLine',
+      format: 'image/png',
+      transparent: true,
+      attribution: '© Instituto Geográfico Nacional de España'
+    });
 
-  } catch (error) {
-    console.error("❌ Error al obtener datos meteorológicos:", error);
-    return null;
-  }
-}
+    // ============================================================
+    // PARSER KML → GeoJSON robusto
+    // ============================================================
+    function parseCoordString(str) {
+      if (!str) return [];
+      return str.trim().split(/\s+/).map(pair => {
+        const parts = pair.split(',').map(Number);
+        return parts.filter(Number.isFinite);
+      }).filter(p => p.length >= 2);
+    }
+
+    function normalizeCoords(coords) {
+      if (!coords.length) return coords;
+      const [a, b] = coords[0];
+      const aIsLon = Math.abs(a) <= 180;
+      const bIsLat = Math.abs(b) <= 90;
+      const aIsLat = Math.abs(a) <= 90;
+      const bIsLon = Math.abs(b) <= 180;
+      if (aIsLat && bIsLon && !(aIsLon && bIsLat)) {
+        return coords.map(([x, y]) => [y, x]);
+      }
+      return coords;
+    }
+
+    function parsePolygonEl(polyEl) {
+      const outerRingEl = polyEl.getElementsByTagName('outerBoundaryIs')[0];
+      const outerCoordsEl = outerRingEl
+        ? outerRingEl.getElementsByTagName('coordinates')[0]
+        : null;
+      if (!outerCoordsEl) return null;
+
+      let outerCoords = parseCoordString(outerCoordsEl.textContent);
+      outerCoords = normalizeCoords(outerCoords);
+      if (outerCoords.length < 3) return null;
+
+      const innerRings = [];
+      const innerEls = polyEl.getElementsByTagName('innerBoundaryIs');
+      for (let k = 0; k < innerEls.length; k++) {
+        const innerCoordsEl = innerEls[k].getElementsByTagName('coordinates')[0];
+        if (!innerCoordsEl) continue;
+        let innerCoords = parseCoordString(innerCoordsEl.textContent);
+        innerCoords = normalizeCoords(innerCoords);
+        if (innerCoords.length >= 3) innerRings.push(innerCoords);
+      }
+
+      return { type: 'Polygon', coordinates: [outerCoords, ...innerRings] };
+    }
+
+    function parseLineStringEl(lineEl) {
+      const coordsEl = lineEl.getElementsByTagName('coordinates')[0];
+      if (!coordsEl) return null;
+      let coords = parseCoordString(coordsEl.textContent);
+      coords = normalizeCoords(coords);
+      if (coords.length < 2) return null;
+      return { type: 'LineString', coordinates: coords };
+    }
+
+    function parsePointEl(pointEl) {
+      const coordsEl = pointEl.getElementsByTagName('coordinates')[0];
+      if (!coordsEl) return null;
+      let coords = parseCoordString(coordsEl.textContent);
+      coords = normalizeCoords(coords);
+      if (!coords.length) return null;
+      return { type: 'Point', coordinates: coords[0] };
+    }
+
+    function parseKMLToGeoJSON(kmlText) {
+      const parser = new DOMParser();
+      const xml = parser.parseFromString(kmlText, 'application/xml');
+      const placemarks = xml.getElementsByTagName('Placemark');
+      const features = [];
+
+      for (let i = 0; i < placemarks.length; i++) {
+        const pm = placemarks[i];
+        const nameEl = pm.getElementsByTagName('name')[0];
+        const name = nameEl ? nameEl.textContent : `Elemento ${i + 1}`;
+
+        const props = {};
+        const dataEls = pm.getElementsByTagName('Data');
+        for (let j = 0; j < dataEls.length; j++) {
+          const d = dataEls[j];
+          const key = d.getAttribute('name');
+          const valEl = d.getElementsByTagName('value')[0];
+          props[key] = valEl ? valEl.textContent : '';
+        }
+        props.name = name;
+
+        const polyEls = pm.getElementsByTagName('Polygon');
+        if (polyEls.length === 1) {
+          const g = parsePolygonEl(polyEls[0]);
+          if (g) features.push({ type: 'Feature', properties: props, geometry: g });
+        } else if (polyEls.length > 1) {
+          const polys = [];
+          for (let k = 0; k < polyEls.length; k++) {
+            const g = parsePolygonEl(polyEls[k]);
+            if (g) polys.push(g.coordinates);
+          }
+          if (polys.length) {
+            features.push({
+              type: 'Feature',
+              properties: props,
+              geometry: { type: 'MultiPolygon', coordinates: polys }
+            });
+          }
+        } else {
+          const lineEls = pm.getElementsByTagName('LineString');
+          if (lineEls.length === 1) {
+            const g = parseLineStringEl(lineEls[0]);
+            if (g) features.push({ type: 'Feature', properties: props, geometry: g });
+          } else if (lineEls.length > 1) {
+            const lines = [];
+            for (let k = 0; k < lineEls.length; k++) {
+              const g = parseLineStringEl(lineEls[k]);
+              if (g) lines.push(g.coordinates);
+            }
+            if (lines.length) {
+              features.push({
+                type: 'Feature',
+                properties: props,
+                geometry: { type: 'MultiLineString', coordinates: lines }
+              });
+            }
+          } else {
+            const pointEls = pm.getElementsByTagName('Point');
+            if (pointEls.length) {
+              const g = parsePointEl(pointEls[0]);
+              if (g) features.push({ type: 'Feature', properties: props, geometry: g });
+            }
+          }
+        }
+      }
+
+      return { type: 'FeatureCollection', features };
+    }
+
+    // ============================================================
+    // Detección robusta del título
+    // ============================================================
+    const TITLE_CANDIDATES = [
+      'NOME', 'Nome', 'nome',
+      'COMARCA', 'Comarca', 'comarca',
+      'CONCELLO', 'Concello', 'concello',
+      'PARROQUIA', 'Parroquia', 'parroquia',
+      'PROVINCIA', 'Provincia', 'provincia',
+      'DENOMINACION', 'DENOMINACIÓN', 'Denominacion', 'denominacion',
+      'NAME', 'Name', 'name',
+      'TITULO', 'Titulo', 'titulo'
+    ];
+
+    function detectTitle(props, fallback) {
+      if (!props) return fallback;
+      const norm = k => k.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const keys = Object.keys(props);
+      for (const cand of TITLE_CANDIDATES) {
+        const cn = norm(cand);
+        const found = keys.find(k => norm(k) === cn);
+        if (found && props[found]) return props[found];
+      }
+      for (const cand of TITLE_CANDIDATES) {
+        const cn = norm(cand);
+        const found = keys.find(k => norm(k).includes(cn));
+        if (found && props[found]) return props[found];
+      }
+      return fallback;
+    }
+
+    // ============================================================
+    // Cargar KMLs administrativos
+    // ============================================================
+    const KML_LAYERS = [
+      {
+        key: 'provincias',
+        label: 'Provincias',
+        url: 'Provincias.kml',
+        style: { color: '#7c3aed', weight: 2, fillColor: '#a78bfa', fillOpacity: 0.15 },
+        popupFields: []
+      },
+      {
+        key: 'comarcas',
+        label: 'Comarcas',
+        url: 'Comarcas.kml',
+        style: { color: '#0ea5e9', weight: 1.8, fillColor: '#38bdf8', fillOpacity: 0.12 },
+        popupFields: []
+      },
+      {
+        key: 'concellos',
+        label: 'Concellos',
+        url: 'Concellos.kml',
+        style: { color: '#f59e0b', weight: 1.5, fillColor: '#fbbf24', fillOpacity: 0.1 },
+        popupFields: ['CODCONC']
+      },
+      {
+        key: 'parroquias',
+        label: 'Parroquias',
+        url: 'Parroquias.kml',
+        style: { color: '#16a34a', weight: 1, fillColor: '#22c55e', fillOpacity: 0.08 },
+        popupFields: ['CONCELLO', 'CODPARRO']
+      }
+    ];
+
+    const kmlGroups = {};
+
+    KML_LAYERS.forEach(cfg => {
+      const group = L.layerGroup();
+      kmlGroups[cfg.key] = group;
+      cfg._logged = false;
+
+      fetch(cfg.url)
+        .then(resp => {
+          if (!resp.ok) throw new Error(`HTTP ${resp.status} ${resp.statusText}`);
+          return resp.text();
+        })
+        .then(kmlText => {
+          const geojson = parseKMLToGeoJSON(kmlText);
+          const geomTypes = {};
+          geojson.features.forEach(f => {
+            const t = f.geometry?.type || 'null';
+            geomTypes[t] = (geomTypes[t] || 0) + 1;
+          });
+          console.log(`[KML ${cfg.label}] features: ${geojson.features.length}, tipos:`, geomTypes);
+
+          if (!geojson.features.length) {
+            toast(`O KML ${cfg.label} non contén xeometrías válidas`);
+            return;
+          }
+
+          const layer = L.geoJSON(geojson, {
+            style: () => cfg.style,
+            onEachFeature: (feature, layer) => {
+              const p = feature.properties || {};
+              const title = detectTitle(p, p.name || cfg.label);
+
+              if (!cfg._logged) {
+                cfg._logged = true;
+                console.log(`[${cfg.label}] props de la primera feature:`, p);
+              }
+
+              let html = `<p class="popup-title">${title}</p>`;
+              cfg.popupFields.forEach(f => {
+                if (p[f] && p[f] !== title) {
+                  html += `<p class="popup-coords">${f}: ${p[f]}</p>`;
+                }
+              });
+              layer.bindPopup(`<div>${html}</div>`);
+            }
+          });
+
+          group.addLayer(layer);
+          toast(`${cfg.label} cargados (${geojson.features.length})`);
+
+          group.on('add', () => {
+            try {
+              const bounds = layer.getBounds();
+              if (bounds.isValid()) {
+                map.fitBounds(bounds, { padding: [40, 40], maxZoom: 12 });
+              }
+            } catch (e) { /* ignore */ }
+          });
+        })
+        .catch(err => {
+          console.error(`Erro cargando ${cfg.url}:`, err);
+          toast(`Non se puido cargar ${cfg.label}`);
+        });
+    });
+
+    // ============================================================
+    // KML: Parques Naturais
+    // ============================================================
+    const parquesNaturaisGroup = L.layerGroup();
+    fetch('ParquesNaturais.kml')
+      .then(resp => {
+        if (!resp.ok) throw new Error(`HTTP ${resp.status} ${resp.statusText}`);
+        return resp.text();
+      })
+      .then(kmlText => {
+        const geojson = parseKMLToGeoJSON(kmlText);
+        console.log('Parques Naturais features:', geojson.features.length);
+        if (!geojson.features.length) {
+          toast('O KML de Parques Naturais non contén xeometrías válidas');
+          return;
+        }
+        const layer = L.geoJSON(geojson, {
+          style: () => ({
+            color: '#16a34a',
+            weight: 2,
+            fillColor: '#22c55e',
+            fillOpacity: 0.25
+          }),
+          onEachFeature: (feature, layer) => {
+            const p = feature.properties || {};
+            const nombre = detectTitle(p, p.name || 'Parque natural');
+            const sup = p.SUP_HAS
+              ? Number(p.SUP_HAS).toLocaleString('gl-ES', { maximumFractionDigits: 2 }) + ' ha'
+              : '—';
+            const per = p.SHAPE_LEN
+              ? Number(p.SHAPE_LEN).toLocaleString('gl-ES', { maximumFractionDigits: 2 }) + ' m'
+              : '—';
+            layer.bindPopup(`
+              <div>
+                <p class="popup-title">${nombre}</p>
+                <p class="popup-coords">Superficie: ${sup}</p>
+                <p class="popup-coords">Perímetro: ${per}</p>
+              </div>
+            `);
+          }
+        });
+        parquesNaturaisGroup.addLayer(layer);
+        toast(`Parques Naturais cargados (${geojson.features.length})`);
+      })
+      .catch(err => {
+        console.error('Erro cargando ParquesNaturais.kml:', err);
+        toast('Non se puido cargar Parques Naturais');
+      });
+
+    // ============================================================
+    // Overlay maps
+    // ============================================================
+    let overlayMaps = {
+      "Provincias": kmlGroups.provincias,
+      "Comarcas": kmlGroups.comarcas,
+      "Concellos": kmlGroups.concellos,
+      "Parroquias": kmlGroups.parroquias,
+      "Parques Naturais": parquesNaturaisGroup,
+      "FIRMS 24H": FIRMS_24H,
+      "MODIS": MODIS,
+      "IRDI ACTUAL": img_irdi,
+      "IRDI MAÑA": img_irdi_m,
+      "IRDI PASADO": img_irdi_p,
+      "IRDI PASADO MAÑA": img_irdi_p_m,
+      "Curvas de Nivel": curvas_nivel
+    };
+
     // ---------- State ----------
     const state = {
-      addMode: false,
-      markers: [],          // { id, latlng, marker, name }
       userMarker: null,
       userAccuracy: null,
-      nextId: 1,
     };
 
     // ---------- Map Setup ----------
     const map = L.map('map', {
-      zoomControl: false, 
-      collapsed: true,      // Importante: que esté colapsado
-      position: 'topright',          // we use custom buttons
+      zoomControl: false,
+      collapsed: true,
+      position: 'topright',
       attributionControl: true,
-    }).setView([42.908, -7.702],8);
-    L.control.layers(basemaps,overlayMaps).addTo(map);
+    }).setView([42.908, -7.702], 8);
+
+    L.control.layers(basemaps, overlayMaps).addTo(map);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(map);
 
-    // Ensure the map recalculates its size when the layout changes (mobile rotation, etc.)
     setTimeout(() => map.invalidateSize(), 200);
     window.addEventListener('resize', () => map.invalidateSize());
+
     const layerBase = L.control.layers(basemaps, null, {
-    collapsed: true,      // Importante: que esté colapsado
-    position: 'topright'  // posición del control original (puedes ocultarlo después)
+      collapsed: true,
+      position: 'topright'
     }).addTo(map);
     const layerCapas = L.control.layers(null, overlayMaps, {
-    collapsed: true,      // Importante: que esté colapsado
-    position: 'topright'  // posición del control original (puedes ocultarlo después)
+      collapsed: true,
+      position: 'topright'
     }).addTo(map);
-    // ---------- Custom marker icon ----------
-    const customIcon = L.icon({
-      iconUrl:
-        'data:image/svg+xml;utf8,' +
-        encodeURIComponent(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 44" width="32" height="44">
-            <defs>
-              <filter id="s" x="-20%" y="-10%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.35"/>
-              </filter>
-            </defs>
-            <path filter="url(#s)" d="M16 1C8.3 1 2 7.3 2 15c0 9.5 12.5 26.5 13 27 .4.4 1.6.4 2 0 .5-.5 13-17.5 13-27C30 7.3 23.7 1 16 1z" fill="#2563eb"/>
-            <circle cx="16" cy="15" r="6" fill="#ffffff"/>
-          </svg>
-        `),
-      iconSize: [32, 44],
-      iconAnchor: [16, 42],
-      popupAnchor: [0, -38],
-    });
 
     // ---------- User location marker icon ----------
     const userIcon = L.icon({
-      iconUrl:
-        'data:image/svg+xml;utf8,' +
-        encodeURIComponent(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
-            <circle cx="12" cy="12" r="6" fill="#22c55e" stroke="#ffffff" stroke-width="3"/>
-          </svg>
-        `),
+      iconUrl: 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+          <circle cx="12" cy="12" r="6" fill="#22c55e" stroke="#ffffff" stroke-width="3"/>
+        </svg>
+      `),
       iconSize: [24, 24],
       iconAnchor: [12, 12],
     });
 
     // ---------- DOM refs ----------
     const $ = (id) => document.getElementById(id);
-    const addModeBtn = $('addModeBtn');
-    const marcadorBtn = $('marcadorBtn');
     const capasBtn = $('capasBtn');
     const mapasBtn = $('mapasBtn');
-    const elimiBtn = $('elimiBtn');
-    const addModeLabel = $('addModeLabel');
-    const clearBtn = $('clearBtn');
     const locateBtn = $('locateBtn');
     const zoomInBtn = $('zoomInBtn');
     const zoomOutBtn = $('zoomOutBtn');
-    const markerCountEl = $('markerCount');
+    const userBtn = $('userBtn');
+    const statsBtn = $('statsBtn');
+    const infoBtn = $('infoBtn');
+    const statsPanel = $('statsPanel');
+    const summaryPanel = $('summaryPanel');
+    const summaryContent = $('summaryContent');
     const toastEl = $('toast');
+    const infoModalOverlay = $('infoModalOverlay');
+    const infoModalClose = $('infoModalClose');
 
     // ---------- Toast ----------
     let toastTimer;
@@ -570,168 +900,321 @@ async function getCurrentWeather(lat, lon){
       toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
     }
 
-    // ---------- Counter ----------
-    function updateCount() {
-      markerCountEl.textContent = state.markers.length;
-    }
-
-    // ---------- Format coords ----------
     function fmt(n) { return n.toFixed(5); }
 
-    // ---------- Add a marker ----------
-    function addMarker(latlng, name){
-      const id = state.nextId++;
-      const m = L.marker(latlng, { icon: customIcon, draggable: false }).addTo(map);
-      getCurrentWeather(latlng.lat, latlng.lng);
-      //alert('hola: '+current.temperature);
-      const popupHtml = `
-        <div>
-          <p class="popup-title">${escapeHtml(name)}</p>
-          <p class="popup-coords">Lon: ${fmt(latlng.lat)}, Lat: ${fmt(latlng.lng)}</p>
-          <p class="popup-coords">Altura: ${current.elevation} m</p>
-          <p class="popup-coords">Temperatura: ${current.temperature} ºC</p>
-          <p class="popup-coords">Humidade: ${current.humidity} %</p>
-          <p class="popup-coords">V. Vento: ${current.windSpeed} m/s</p>
-          <p class="popup-coords">D. Vento: ${current.windDirection} ºC</p>
-          <div class="popup-actions">
-            <button class="popup-btn del" data-action="delete" data-id="${id}">Borrar</button>
-          </div>
-        </div>
-      `;
-      
-      m.bindPopup(popupHtml);
-      m.on('popupopen', (e) => {
-        const btn = e.popup.getElement().querySelector('[data-action="delete"]');
-        if (btn) btn.addEventListener('click', () => removeMarker(id));
-      });
-      m.on('dragend', (e) => {
-        const newLatLng = e.target.getLatLng();ç
-        alert('movome');
-        const item = state.markers.find(x => x.id === id);
-        if (item) item.latlng = newLatLng;
-      });
+    capasBtn.addEventListener('click', function () { layerCapas.expand(); });
+    mapasBtn.addEventListener('click', function () { layerBase.expand(); });
 
-      const item = { id, latlng, marker: m, name };
-      state.markers.push(item);
-      updateCount();
-      return item;
-    }
-
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, c => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-    }
-
-    function removeMarker(id) {
-      const idx = state.markers.findIndex(x => x.id === id);
-      if (idx === -1) return;
-      map.removeLayer(state.markers[idx].marker);
-      state.markers.splice(idx, 1);
-      updateCount();
-    }
-
-    function clearAllMarkers() {
-      if (state.markers.length === 0) return;
-      state.markers.forEach(m => map.removeLayer(m.marker));
-      state.markers = [];
-      updateCount();
-      toast('Todos os marcadores eliminados !');
-    }
-
-    // ---------- Add mode toggle ----------
-    function setAddMode(on) {
-      state.addMode = on;
-      addModeBtn.classList.toggle('active', on);
-      addModeLabel.textContent = on ? 'Pulsa no mapa' : '+ Marcador';
-      map.getContainer().style.cursor = on ? 'crosshair' : '';
-    }
-
-    addModeBtn.addEventListener('click', () => setAddMode(!state.addMode));
-    marcadorBtn.addEventListener('click', () => setAddMode(!state.addMode));
-    capasBtn.addEventListener('click', function() { layerCapas.expand();   })// ← Abre el panel de capas;
-    mapasBtn.addEventListener('click', function() { layerBase.expand();   })// ← Abre el panel de capas;
-    clearBtn.addEventListener('click', clearAllMarkers);
-    elimiBtn.addEventListener('click', clearAllMarkers);
-
-    // Click to add marker (only when add mode is on)
-    map.on('click', (e) => {
-      if (!state.addMode) return;
-      const name = `Punto_${state.markers.length + 1}`;
-      const item = addMarker(e.latlng, name);
-      item.marker.openPopup();
-      setAddMode(false);
-      toast('Marcador engadido');
+    userBtn.addEventListener('click', () => {
+      toast('Acceso como usuario (próximamente)');
     });
 
-    // ---------- Zoom buttons ----------
+    // ---------- Modal de información ----------
+    function openInfoModal() {
+      infoModalOverlay.classList.add('open');
+    }
+    function closeInfoModal() {
+      infoModalOverlay.classList.remove('open');
+    }
+    infoBtn.addEventListener('click', openInfoModal);
+    infoModalClose.addEventListener('click', closeInfoModal);
+    infoModalOverlay.addEventListener('click', (e) => {
+      if (e.target === infoModalOverlay) closeInfoModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && infoModalOverlay.classList.contains('open')) {
+        closeInfoModal();
+      }
+    });
+
+    map.on('click', () => {
+      if (statsPanel.classList.contains('open')) {
+        statsPanel.classList.remove('open');
+      }
+    });
+
+    // ============================================================
+    // ESTADÍSTICAS CON TURF.JS
+    // ============================================================
+    const ANIOS = Array.from({ length: 16 }, (_, i) => 2010 + i);
+    const statsLayers = {};
+    const YEAR_COLORS = {
+      2010: '#111827',
+      2011: '#1f2937',
+      2012: '#374151',
+      2013: '#4b5563',
+      2014: '#6b7280',
+      2015: '#1e293b',
+      2016: '#334155',
+      2017: '#475569',
+      2018: '#64748b',
+      2019: '#0f172a',
+      2020: '#1e1e1e',
+      2021: '#2e2e2e',
+      2022: '#3e3e3e',
+      2023: '#4e4e4e',
+      2024: '#5e5e5e',
+      2025: '#6e6e6e'
+    };
+
+    function turfAreaHa(geometry) {
+      if (!geometry) return 0;
+      try {
+        const a = turf.area(geometry);
+        if (Number.isFinite(a) && a > 0) return a / 10000;
+      } catch (e) { /* fallback */ }
+      try { return geomAreaSqm(geometry) / 10000; } catch (e) { return 0; }
+    }
+    function turfPerimeterM(geometry) {
+      if (!geometry) return 0;
+      try {
+        const p = turf.length(geometry, { units: 'meters' });
+        if (Number.isFinite(p) && p > 0) return p;
+      } catch (e) { /* fallback */ }
+      try { return geomPerimM(geometry); } catch (e) { return 0; }
+    }
+    function geomAreaSqm(geometry) {
+      const R = 6378137;
+      const ringArea = (coords) => {
+        let area = 0;
+        for (let i = 0, len = coords.length; i < len; i++) {
+          const [lon1, lat1] = coords[i];
+          const [lon2, lat2] = coords[(i + 1) % len];
+          area += (lon2 - lon1) * Math.PI / 180 *
+            (2 + Math.sin(lat1 * Math.PI / 180) + Math.sin(lat2 * Math.PI / 180));
+        }
+        return Math.abs(area * R * R / 2);
+      };
+      let area = 0;
+      if (geometry.type === 'Polygon') {
+        area += ringArea(geometry.coordinates[0]);
+        for (let i = 1; i < geometry.coordinates.length; i++) area -= ringArea(geometry.coordinates[i]);
+      } else if (geometry.type === 'MultiPolygon') {
+        for (const poly of geometry.coordinates) {
+          area += ringArea(poly[0]);
+          for (let i = 1; i < poly.length; i++) area -= ringArea(poly[i]);
+        }
+      }
+      return area;
+    }
+    function geomPerimM(geometry) {
+      const ringPerim = (coords) => {
+        let per = 0;
+        for (let i = 0, len = coords.length; i < len; i++) {
+          const [lon1, lat1] = coords[i];
+          const [lon2, lat2] = coords[(i + 1) % len];
+          per += L.latLng(lat1, lon1).distanceTo(L.latLng(lat2, lon2));
+        }
+        return per;
+      };
+      let per = 0;
+      if (geometry.type === 'Polygon') {
+        per += ringPerim(geometry.coordinates[0]);
+      } else if (geometry.type === 'MultiPolygon') {
+        for (const poly of geometry.coordinates) per += ringPerim(poly[0]);
+      } else if (geometry.type === 'LineString') {
+        per += ringPerim(geometry.coordinates);
+      } else if (geometry.type === 'MultiLineString') {
+        for (const line of geometry.coordinates) per += ringPerim(line);
+      }
+      return per;
+    }
+    function analyzeGeoJSON(geojson) {
+      const feats = geojson?.features || [];
+      let sup = 0, per = 0, count = 0;
+      for (const f of feats) {
+        count++;
+        if (f.geometry) {
+          sup += turfAreaHa(f.geometry);
+          per += turfPerimeterM(f.geometry);
+        }
+      }
+      return { sup, per, count };
+    }
+    function fmtNum(n) {
+      if (n === null || n === undefined) return '—';
+      return Number(n).toLocaleString('gl-ES', { maximumFractionDigits: 2 });
+    }
+
+    function buildStatsPanel() {
+      const title = statsPanel.querySelector('.stats-panel-title');
+      [...statsPanel.children].forEach(ch => { if (ch !== title) ch.remove(); });
+      ANIOS.forEach(anio => {
+        const label = document.createElement('label');
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.dataset.anio = anio;
+        const span = document.createElement('span');
+        span.textContent = `Lumes ${anio}`;
+        label.appendChild(cb);
+        label.appendChild(span);
+        statsPanel.appendChild(label);
+        cb.addEventListener('change', () => toggleYearLayer(anio, cb.checked));
+      });
+    }
+
+    async function toggleYearLayer(anio, on) {
+      if (!statsLayers[anio]) {
+        statsLayers[anio] = { layer: null, data: null, loaded: false, loading: false, totals: { sup: 0, per: 0, count: 0 }, bounds: null };
+      }
+      const entry = statsLayers[anio];
+
+      if (on) {
+        if (!entry.loaded && !entry.loading) {
+          entry.loading = true;
+          const url = `por_ano/lumes_${anio}.geojson`;
+          try {
+            console.log(`[${anio}] Cargando: ${url}`);
+            const resp = await fetch(url, { cache: 'no-store' });
+            console.log(`[${anio}] HTTP ${resp.status} ${resp.statusText}`);
+            if (!resp.ok) throw new Error(`HTTP ${resp.status} ${resp.statusText}`);
+            const data = await resp.json();
+            entry.data = data;
+
+            if (!data || !data.features || data.features.length === 0) {
+              console.warn(`[${anio}] GeoJSON sin features`);
+              toast(`Sen datos para ${anio}`);
+              entry.loading = false;
+              const cb = statsPanel.querySelector(`input[data-anio="${anio}"]`);
+              if (cb) cb.checked = false;
+              return;
+            }
+
+            entry.totals = analyzeGeoJSON(data);
+            entry.loaded = true;
+
+            entry.layer = L.geoJSON(data, {
+              style: () => ({
+                color: YEAR_COLORS[anio] || '#374151',
+                weight: 1.5,
+                fillColor: YEAR_COLORS[anio] || '#374151',
+                fillOpacity: 0.35,
+              }),
+              onEachFeature: (feature, layer) => {
+                const s = feature.geometry ? turfAreaHa(feature.geometry) : 0;
+                const p = feature.geometry ? turfPerimeterM(feature.geometry) : 0;
+                layer.bindPopup(`
+                  <div>
+                    <p class="popup-title">Lume ${anio}</p>
+                    <p class="popup-coords">Superficie: ${fmtNum(s)} ha</p>
+                    <p class="popup-coords">Perímetro: ${fmtNum(p)} m</p>
+                  </div>
+                `);
+              }
+            });
+          } catch (err) {
+            console.error(`[${anio}] Erro cargando ${url}:`, err);
+            toast(`Non se puido cargar ${anio}: ${err.message}`);
+            entry.loading = false;
+            const cb = statsPanel.querySelector(`input[data-anio="${anio}"]`);
+            if (cb) cb.checked = false;
+            return;
+          }
+          entry.loading = false;
+        }
+        if (entry.layer && !map.hasLayer(entry.layer)) {
+          entry.layer.addTo(map);
+          try {
+            const bounds = entry.layer.getBounds();
+            if (bounds.isValid()) {
+              entry.bounds = bounds;
+              const activeCount = ANIOS.filter(a => statsLayers[a]?.layer && map.hasLayer(statsLayers[a].layer)).length;
+              if (activeCount === 1) {
+                map.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 });
+              }
+            }
+          } catch (e) { /* ignore */ }
+          map.invalidateSize();
+        }
+      } else {
+        if (entry.layer && map.hasLayer(entry.layer)) {
+          map.removeLayer(entry.layer);
+        }
+      }
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const active = ANIOS.filter(a => {
+        const e = statsLayers[a];
+        return e && e.layer && map.hasLayer(e.layer);
+      });
+      if (active.length === 0) {
+        summaryPanel.classList.remove('open');
+        summaryContent.innerHTML = '<span class="no-data">Sen datos cargados</span>';
+        return;
+      }
+      summaryPanel.classList.add('open');
+      let rows = '';
+      let totalSup = 0, totalPer = 0, totalCount = 0;
+      active.forEach(anio => {
+        const e = statsLayers[anio];
+        if (!e) return;
+        const t = e.totals || { sup: 0, per: 0, count: 0 };
+        totalSup += t.sup; totalPer += t.per; totalCount += t.count;
+        rows += `<tr><td>${anio}</td><td>${fmtNum(t.sup)}</td><td>${fmtNum(t.per)}</td></tr>`;
+      });
+      summaryContent.innerHTML = `
+        <table>
+          <thead>
+            <tr><th>Ano</th><th>Superficie (ha)</th><th>Perímetro (m)</th></tr>
+          </thead>
+          <tbody>${rows}</tbody>
+          <tfoot>
+            <tr><td>Total (${totalCount})</td><td>${fmtNum(totalSup)}</td><td>${fmtNum(totalPer)}</td></tr>
+          </tfoot>
+        </table>
+      `;
+    }
+
+    statsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      statsPanel.classList.toggle('open');
+      if (statsPanel.classList.contains('open')) {
+        if (!statsPanel.querySelector('input[type="checkbox"]')) {
+          buildStatsPanel();
+        }
+      }
+    });
+
+    buildStatsPanel();
+
     zoomInBtn.addEventListener('click', () => map.zoomIn());
     zoomOutBtn.addEventListener('click', () => map.zoomOut());
 
-    // ---------- Locate me ----------
     function locateUser() {
       if (!('geolocation' in navigator)) {
         toast('Xeolocalización non soportada');
         return;
       }
-      toast('Locating…');
+      toast('Localizando…');
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           const { latitude, longitude, accuracy } = pos.coords;
           const latlng = [latitude, longitude];
-
           if (state.userMarker) map.removeLayer(state.userMarker);
           if (state.userAccuracy) map.removeLayer(state.userAccuracy);
-
           state.userAccuracy = L.circle(latlng, {
             radius: accuracy,
-            color: '#22c55e',
-            fillColor: '#22c55e',
-            fillOpacity: 0.15,
-            weight: 1.5,
+            color: '#22c55e', fillColor: '#22c55e', fillOpacity: 0.15, weight: 1.5,
           }).addTo(map);
-
           state.userMarker = L.marker(latlng, { icon: userIcon })
             .addTo(map)
             .bindPopup(`<b>You are here</b><br><span class="popup-coords">${fmt(latitude)}, ${fmt(longitude)}</span><br>±${Math.round(accuracy)} m`)
             .openPopup();
-
           map.flyTo(latlng, 15, { duration: 1.2 });
-          toast('Location found');
+          toast('Localización atopada');
         },
         (err) => {
-          const msg = err.code === 1 ? 'Permission denied' :
-                      err.code === 2 ? 'Position unavailable' :
-                      'Location request timed out';
+          const msg = err.code === 1 ? 'Permiso denegado' :
+            err.code === 2 ? 'Posición non dispoñible' :
+              'Tempo de localización esgotado';
           toast(msg);
         },
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
       );
     }
     locateBtn.addEventListener('click', locateUser);
-    
-    // ---------- Init ----------
-    updateCount();
-
-    // Try to locate on load (non-blocking, silent if denied)
-    if ('geolocation' in navigator) {
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const { latitude, longitude } = pos.coords;
-          map.flyTo([latitude, longitude], 13, { duration: 1.2 });
-          state.userMarker = L.marker([latitude, longitude], { icon: userIcon })
-            .addTo(map)
-            .bindPopup('You are here');
-            state.userAccuracy = L.circle([latitude, longitude], {
-            radius: pos.coords.accuracy, color: '#22c55e',
-            fillColor: '#22c55e', fillOpacity: 0.15, weight: 1.5
-          }).addTo(map);
-        },
-        () => { /* user denied - no-op, map stays at default view */ },
-        { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
-      );
-    }
-
-    
   </script>
 </body>
 </html>
